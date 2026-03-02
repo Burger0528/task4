@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Logitech Inventory Management System</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Logitech</h1>
+                </div>
+                <p class="subtitle">Sistema de Gestión de Inventario</p>
+            </div>
+        </header>
+
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <nav class="nav-menu">
+                <button class="nav-item active" data-section="dashboard">
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" data-section="bi">
+                    <span>Business Intelligence</span>
+                </button>
+                <button class="nav-item" data-section="customers">
+                    <span>Clientes</span>
+                </button>
+                <button class="nav-item" data-section="suppliers">
+                    <span>Proveedores</span>
+                </button>
+                <button class="nav-item" data-section="inventory">
+                    <span>Inventario</span>
+                </button>
+                <button class="nav-item" data-section="sales">
+                    <span>Ventas</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Alert Container -->
+            <div id="alertContainer" class="alert-container"></div>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="section active">
+                <div class="section-header">
+                    <h2>Dashboard</h2>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon customers">
+                            Clientes
+                        </div>
+                        <div class="stat-content">
+                            <h3>Clientes</h3>
+                            <p class="stat-number" id="stat-customers">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon suppliers">
+                            Proveedores
+                        </div>
+                        <div class="stat-content">
+                            <h3>Proveedores</h3>
+                            <p class="stat-number" id="stat-suppliers">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon inventory">
+                            Productos
+                        </div>
+                        <div class="stat-content">
+                            <h3>Productos</h3>
+                            <p class="stat-number" id="stat-inventory">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon sales">
+                            Transacciones
+                        </div>
+                        <div class="stat-content">
+                            <h3>Transacciones</h3>
+                            <p class="stat-number" id="stat-sales">0</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Customers Section -->
+            <section id="customers-section" class="section">
+                <div class="section-header">
+                    <h2>Gestión de Clientes</h2>
+                    <button class="btn btn-primary" onclick="toggleForm('customer')">
+                        Agregar Cliente
+                    </button>
+                </div>
+
+                <!-- Customer Form -->
+                <div id="customer-form" class="form-container hidden">
+                    <h3 id="customer-form-title">Agregar Cliente</h3>
+                    <form id="customerForm" class="form">
+                        <input type="hidden" id="customerId">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nombre *</label>
+                                <input type="text" id="customerName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Email *</label>
+                                <input type="email" id="customerEmail" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Teléfono *</label>
+                                <input type="tel" id="customerPhone" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Dirección *</label>
+                                <input type="text" id="customerAddress" required>
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Guardar</button>
+                            <button type="button" class="btn btn-secondary" onclick="toggleForm('customer')">Cancelar</button>
+                        </div>
+                    </form>
+
+                    <div class="upload-section">
+                        <h3>Importar desde CSV/XLS/XLSX</h3>
+                        <form id="customerUploadForm" class="upload-form">
+                            <input type="file" id="customerFile" accept=".csv,.xls,.xlsx" required>
+                            <button type="submit" class="btn btn-info">
+                                Importar Archivo
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Customers Table -->
+                <div class="table-container">
+                    <table id="customersTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Teléfono</th>
+                                <th>Dirección</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Suppliers Section -->
+            <section id="suppliers-section" class="section">
+                <div class="section-header">
+                    <h2>Gestión de Proveedores</h2>
+                    <button class="btn btn-primary" onclick="toggleForm('supplier')">
+                        Agregar Proveedor
+                    </button>
+                </div>
+
+                <!-- Supplier Form -->
+                <div id="supplier-form" class="form-container hidden">
+                    <h3 id="supplier-form-title">Agregar Proveedor</h3>
+                    <form id="supplierForm" class="form">
+                        <input type="hidden" id="supplierId">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nombre Empresa *</label>
+                                <input type="text" id="supplierName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Contacto *</label>
+                                <input type="text" id="supplierContact" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Email *</label>
+                                <input type="email" id="supplierEmail" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Teléfono *</label>
+                                <input type="tel" id="supplierPhone" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Dirección *</label>
+                            <input type="text" id="supplierAddress" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Guardar</button>
+                            <button type="button" class="btn btn-secondary" onclick="toggleForm('supplier')">Cancelar</button>
+                        </div>
+                    </form>
+
+                    <div class="upload-section">
+                        <h3>Importar desde CSV/XLS/XLSX</h3>
+                        <form id="supplierUploadForm" class="upload-form">
+                            <input type="file" id="supplierFile" accept=".csv,.xls,.xlsx" required>
+                            <button type="submit" class="btn btn-info">
+                                Importar Archivo
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Suppliers Table -->
+                <div class="table-container">
+                    <table id="suppliersTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Empresa</th>
+                                <th>Contacto</th>
+                                <th>Email</th>
+                                <th>Teléfono</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="suppliersTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Inventory Section -->
+            <section id="inventory-section" class="section">
+                <div class="section-header">
+                    <h2>Gestión de Inventario</h2>
+                    <button class="btn btn-primary" onclick="toggleForm('inventory')">
+                        Agregar Producto
+                    </button>
+                </div>
+
+                <!-- Inventory Form -->
+                <div id="inventory-form" class="form-container hidden">
+                    <h3 id="inventory-form-title">Agregar Producto</h3>
+                    <form id="inventoryForm" class="form">
+                        <input type="hidden" id="inventoryId">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Nombre Producto *</label>
+                                <input type="text" id="inventoryName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Categoría *</label>
+                                <input type="text" id="inventoryCategory" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Cantidad *</label>
+                                <input type="number" id="inventoryQuantity" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Precio Unitario *</label>
+                                <input type="number" id="inventoryPrice" min="0" step="0.01" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Descripción</label>
+                            <textarea id="inventoryDescription" rows="3"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Guardar</button>
+                            <button type="button" class="btn btn-secondary" onclick="toggleForm('inventory')">Cancelar</button>
+                        </div>
+                    </form>
+
+                    <div class="upload-section">
+                        <h3>Importar desde CSV/XLS/XLSX</h3>
+                        <form id="inventoryUploadForm" class="upload-form">
+                            <input type="file" id="inventoryFile" accept=".csv,.xls,.xlsx" required>
+                            <button type="submit" class="btn btn-info">
+                                Importar Archivo
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Inventory Table -->
+                <div class="table-container">
+                    <table id="inventoryTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Cantidad</th>
+                                <th>Precio</th>
+                                <th>Total</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Sales Section -->
+            <section id="sales-section" class="section">
+                <div class="section-header">
+                    <h2>Gestión de Ventas</h2>
+                    <button class="btn btn-primary" onclick="toggleForm('sales')">
+                        Registrar Venta
+                    </button>
+                </div>
+
+                <!-- Sales Form -->
+                <div id="sales-form" class="form-container hidden">
+                    <h3 id="sales-form-title">Registrar Venta</h3>
+                    <form id="salesForm" class="form">
+                        <input type="hidden" id="salesId">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Cliente *</label>
+                                <input type="number" id="salesCustomerId" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Producto *</label>
+                                <input type="number" id="salesProductId" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Cantidad *</label>
+                                <input type="number" id="salesQuantity" min="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Precio Unitario *</label>
+                                <input type="number" id="salesPrice" min="0" step="0.01" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Notas</label>
+                            <textarea id="salesNotes" rows="3"></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-success">Guardar</button>
+                            <button type="button" class="btn btn-secondary" onclick="toggleForm('sales')">Cancelar</button>
+                        </div>
+                    </form>
+
+                    <div class="upload-section">
+                        <h3>Importar desde CSV/XLS/XLSX</h3>
+                        <form id="salesUploadForm" class="upload-form">
+                            <input type="file" id="salesFile" accept=".csv,.xls,.xlsx" required>
+                            <button type="submit" class="btn btn-info">
+                                Importar Archivo
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Sales Table -->
+                <div class="table-container">
+                    <table id="salesTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Cliente</th>
+                                <th>Producto</th>
+                                <th>Cantidad</th>
+                                <th>Precio</th>
+                                <th>Total</th>
+                                <th>Fecha</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="salesTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Business Intelligence Section -->
+            <section id="bi-section" class="section">
+                <div id="main-content"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Scripts - Order matters -->
+    <script src="/js/utils.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/bi-api.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/forms.js"></script>
+    <script src="/js/bi-views.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

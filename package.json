@@ -1,0 +1,20 @@
+{
+  "name": "logitech-inventory",
+  "version": "2.0.0",
+  "description": "Logitech Inventory Management System - Sistema de Gestión de Inventario",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "csv-parser": "^3.2.0",
+    "dotenv": "^16.6.1",
+    "express": "^5.2.1",
+    "mongodb": "^6.13.0",
+    "multer": "^2.1.0",
+    "mysql2": "^3.18.2",
+    "nodemon": "^3.1.14",
+    "xlsx": "^0.18.5"
+  }
+}
